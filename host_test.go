@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-const template = `{"kind":"os","kind_version":1,"host":"node01","machine_id":"0123456789abcdef0123456789abcdef","generated_at":"2026-12-01T00:00:00Z","producer":"hostfacts","producer_version":"0.1.0","data":{"name":"R&D Linux","serial":"QM00001","mac_address":"52:54:00:34:54:d9"}}
+const template = `{"kind":"os","kind_version":1,"host":"node01","machine_id":"0123456789abcdef0123456789abcdef","generated_at":"2026-12-01T00:00:00Z","producer":"hostfacts","producer_version":"0.1.0","data":{"name":"R&D Linux","serial":"QM00001","mac_address":"52:54:00:34:54:d9","addresses":[{"address":"10.10.0.255"},{"address":"2001:db8:10::1"},{"address":"172.17.0.1"},{"address":"::1"}]}}
 {"kind":"dmi","kind_version":1,"host":"node01","machine_id":"0123456789abcdef0123456789abcdef","generated_at":"2026-12-01T00:00:00Z","producer":"hostfacts","producer_version":"0.1.0","data":{}}
 `
 

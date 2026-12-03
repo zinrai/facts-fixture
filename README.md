@@ -23,12 +23,13 @@ $ sudo hostfacts > template/hostfacts.jsonl
 $ hostfacts-dpkg > template/hostfacts-dpkg.jsonl
 ```
 
-Write one host for each name in `names.txt`, each with its own serials and
-MAC addresses, into `day1/<name>/`:
+Write one host for each name in `names.txt`, each with its own serials,
+MAC addresses and IP addresses, into `day1/<name>/`:
 
 ```bash
 $ facts-fixture -template template -out day1 -names names.txt -seed lab \
-    -unique serial,uuid,mac_address,permanent_mac_address,wwid -at 2026-12-03T00:00:00Z
+    -unique serial,uuid,mac_address,permanent_mac_address,wwid \
+    -addresses 10.0.0.0/8 -at 2026-12-03T00:00:00Z
 ```
 
 A later day of the same hosts is the same run with another `-at` and
@@ -54,12 +55,22 @@ written from a template edited to match.
   a digit and every letter by a letter of the same case, so a MAC address
   stays a MAC address and a serial keeps its length. A value with a
   backslash escape keeps the template's.
+- `-addresses NETWORKS`: comma-separated networks, such as
+  `10.0.0.0/8,2001:db8::/32`. Every property value that is an address in
+  one of them is counted up from the template's: the first host of `-names`
+  keeps it, the second gets the next address, and so on, so the order of
+  `-names` decides which host gets which address. The run stops when a
+  host's address would leave the network. Give groups of hosts templates
+  whose addresses are far enough apart. A fake host's address may be that
+  of a real host on your network: list the fake hosts, and run nothing
+  against them.
 - `-at TIME` (required): `generated_at` of every record, in RFC 3339.
 
 ## What is rewritten
 
 In every record, `host`, `machine_id` and `generated_at` are replaced, and
-the values named by `-unique`; nothing is added, and every other property
+the values named by `-unique` and the addresses in `-addresses`; nothing is
+added, and every other property
 stays as the template wrote it.
 
 ## License
