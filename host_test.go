@@ -10,7 +10,7 @@ import (
 )
 
 const template = `{"kind":"os","kind_version":1,"host":"node01","machine_id":"0123456789abcdef0123456789abcdef","generated_at":"2026-12-01T00:00:00Z","producer":"hostfacts","producer_version":"0.1.0","data":{"name":"R&D Linux","serial":"QM00001","mac_address":"52:54:00:34:54:d9","addresses":[{"address":"10.10.0.255"},{"address":"2001:db8:10::1"},{"address":"172.17.0.1"},{"address":"::1"}]}}
-{"kind":"dmi","kind_version":1,"host":"node01","machine_id":"0123456789abcdef0123456789abcdef","generated_at":"2026-12-01T00:00:00Z","producer":"hostfacts","producer_version":"0.1.0","data":{}}
+{"kind":"dmi","kind_version":1,"host":"node01","machine_id":"0123456789abcdef0123456789abcdef","generated_at":"2026-12-01T00:00:00Z","producer":"hostfacts","producer_version":"0.1.0","per_host":["serial","uuid"],"data":{}}
 `
 
 var machineIDPattern = regexp.MustCompile(`^[0-9a-f]{32}$`)
@@ -36,6 +36,16 @@ func TestEveryHostGetsItsOwnIdentityAndTheTemplatesData(t *testing.T) {
 	}
 	if len(seen) != 3 {
 		t.Errorf("machine IDs = %v, want three different", seen)
+	}
+}
+
+func TestWhatARecordNamesPerHostStaysInEveryHostsRecords(t *testing.T) {
+	out := mustWriteFixture(t, fixture{names: []string{"web01.tyo1"}, seed: "s", at: "2026-12-03T00:00:00Z"})
+
+	dmi := readRecords(t, filepath.Join(out, "web01.tyo1", "hostfacts.jsonl"))[1]
+
+	if got, _ := json.Marshal(dmi["per_host"]); string(got) != `["serial","uuid"]` {
+		t.Errorf("per_host = %s, want the template's serial and uuid", got)
 	}
 }
 
