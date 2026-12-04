@@ -28,7 +28,7 @@ MAC addresses and IP addresses, into `day1/<name>/`:
 
 ```bash
 $ facts-fixture -template template -out day1 -names names.txt -seed lab \
-    -unique serial,uuid,mac_address,permanent_mac_address,wwid \
+    -unique serial,uuid,asset_tag,mac_address,permanent_mac_address,wwid \
     -addresses 10.0.0.0/8 -at 2026-12-03T00:00:00Z
 ```
 
