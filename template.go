@@ -10,8 +10,6 @@ import (
 
 // envelope holds a record's properties in the order producers print them,
 // each as written, so that only the ones rewritten differ from the template.
-// Every property record.schema.json has is here: one that is not would be
-// left out of every fake host's records without a word.
 type envelope struct {
 	Kind            json.RawMessage `json:"kind"`
 	KindVersion     json.RawMessage `json:"kind_version"`
@@ -20,7 +18,6 @@ type envelope struct {
 	GeneratedAt     json.RawMessage `json:"generated_at"`
 	Producer        json.RawMessage `json:"producer"`
 	ProducerVersion json.RawMessage `json:"producer_version"`
-	PerHost         json.RawMessage `json:"per_host,omitempty"`
 	Data            json.RawMessage `json:"data"`
 }
 
